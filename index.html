@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0d2a">
+<title>Happy New Year 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e48aa0' d='M16 28s-11-7-11-15a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 8-11 15-11 15z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #1a0d2a;
+    --wine: #3b1238;
+    --ember: #5a1a45;
+    --blush: #f6c6cf;
+    --rose: #e48aa0;
+    --champagne: #f5e3c4;
+    --wax: #8f1d3c;
+    --soft: rgba(246, 198, 207, .78);
+    --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+    --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+    --panel: 420px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #160b24 radial-gradient(130% 85% at 50% 115%, var(--ember) 0%, var(--wine) 38%, var(--plum) 72%, #140a22 100%) fixed;
+    color: var(--champagne);
+    font-family: var(--serif);
+    font-synthesis: none;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  #sky { z-index: 0; }
+  #fx { z-index: 1; }
+  main { position: relative; z-index: 2; height: 100%; }
+
+  /* ---------- scenes ---------- */
+  .scene {
+    position: fixed; inset: 0;
+    display: grid; place-items: center; align-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem 7rem;
+    opacity: 0; visibility: hidden;
+    transform: translateY(14px); filter: blur(6px);
+    transition: opacity .9s ease, transform 1s ease, filter .9s ease, visibility 0s 1s;
+  }
+  .scene[hidden] { display: none; }
+  .scene.is-active {
+    opacity: 1; visibility: visible; transform: none; filter: none;
+    transition: opacity 1.2s .35s ease, transform 1.4s .35s ease, filter 1.2s .35s ease, visibility 0s;
+  }
+  .inner { max-width: 42rem; width: 100%; overflow-wrap: break-word; }
+
+  .lead {
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+    line-height: 1.5;
+    color: var(--soft);
+    letter-spacing: .01em;
+    opacity: 0;
+  }
+  .script {
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: clamp(3.6rem, 12.5vw, 8.5rem);
+    line-height: 1.25;
+    padding: .12em .35em .22em;
+    background: linear-gradient(100deg, #fbe3cf 0%, #f2a9b6 48%, #f5e3c4 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    clip-path: inset(0 100% 0 0);
+  }
+  .chapter .script.long { font-size: clamp(2.6rem, 8vw, 5.6rem); }
+  .swash { display: block; width: min(300px, 64vw); height: 24px; margin: -.6rem auto 0; overflow: visible; }
+  .swash path { fill: none; stroke: var(--rose); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .75; }
+  .note {
+    font-size: clamp(1.2rem, 2.3vw, 1.45rem);
+    line-height: 1.65;
+    max-width: 31ch;
+    margin: 1.2rem auto 0;
+    color: var(--champagne);
+    opacity: 0;
+  }
+
+  .is-active .lead, .is-leaving .lead { animation: rise 1s .5s both; }
+  .is-active .script, .is-leaving .script { animation: write 1.9s .9s cubic-bezier(.55,.1,.25,1) both; }
+  [dir="rtl"].script { animation-name: write-rtl !important; }
+  .is-active .swash path, .is-leaving .swash path { animation: draw 1.4s 2.2s ease-out both; }
+  .is-active .note, .is-leaving .note { animation: rise 1.1s 2.5s both; }
+  .is-active .units, .is-leaving .units { animation: rise 1.1s 1s both; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes write-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* ---------- envelope ---------- */
+  .to {
+    font-family: var(--script);
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    line-height: 1.3;
+    color: var(--blush);
+    margin-bottom: 2.4rem;
+    transition: opacity .5s;
+  }
+  #s-envelope:has(.envelope.open) .to { opacity: 0; }
+  .envelope {
+    position: relative;
+    width: min(340px, 78vw);
+    aspect-ratio: 3 / 2;
+    margin: 0 auto;
+    perspective: 900px;
+    cursor: pointer;
+    filter: drop-shadow(0 24px 40px rgba(10, 2, 20, .55));
+  }
+  .env-back, .env-front, .env-flap, .env-letter { position: absolute; }
+  .env-back { inset: 0; background: #d9ae9c; border-radius: 6px; z-index: 0; }
+  .env-letter {
+    left: 6%; right: 6%; top: 7%; bottom: 8%;
+    padding: 0 .8rem;
+    background: linear-gradient(#fdf4ea, #f7e6d6);
+    border-radius: 4px;
+    z-index: 2;
+    display: grid; place-items: center; align-content: center; gap: .1rem;
+    color: var(--wax);
+    transition: transform 1.1s .55s cubic-bezier(.3,.7,.2,1);
+  }
+  .env-letter b { font-family: var(--script); font-weight: 400; font-size: clamp(1.5rem, 5.5vw, 2.1rem); line-height: 1.3; }
+  .env-letter small { font-style: italic; font-size: 1rem; color: #a5546a; }
+  .env-front {
+    inset: 0; z-index: 3; border-radius: 6px;
+    background:
+      linear-gradient(to top right, transparent 49.6%, rgba(120,50,50,.12) 50%, transparent 50.6%),
+      linear-gradient(to top left, transparent 49.6%, rgba(120,50,50,.12) 50%, transparent 50.6%),
+      #f0d0bf;
+    clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-flap {
+    left: 0; right: 0; top: 0; height: 58%;
+    background: linear-gradient(#e6bba7, #dcae99);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    z-index: 4;
+    transition: transform .8s cubic-bezier(.5,0,.3,1), z-index 0s .4s;
+  }
+  .seal {
+    position: absolute; left: 50%; top: 58%; z-index: 5;
+    width: 66px; height: 66px; translate: -50% -50%;
+    border: 0; border-radius: 50%; cursor: pointer;
+    background: radial-gradient(circle at 35% 30%, #c4445f, var(--wax) 58%, #64102a);
+    box-shadow: inset 0 0 0 5px rgba(0,0,0,.14), inset 0 0 0 7px rgba(255,255,255,.08), 0 6px 14px rgba(40,0,15,.5);
+    display: grid; place-items: center;
+    animation: breathe 2.6s ease-in-out infinite;
+    transition: opacity .4s, transform .4s;
+  }
+  .seal svg { width: 28px; height: 28px; fill: #f3b8c2; opacity: .9; }
+  @keyframes breathe { 50% { box-shadow: inset 0 0 0 5px rgba(0,0,0,.14), inset 0 0 0 7px rgba(255,255,255,.08), 0 6px 14px rgba(40,0,15,.5), 0 0 0 10px rgba(228,138,160,.12); } }
+  .envelope.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+  .envelope.open .env-letter { transform: translateY(-52%); }
+  .envelope.open .seal { opacity: 0; transform: scale(.6); pointer-events: none; }
+  .hint { font-style: italic; color: var(--soft); font-size: 1.05rem; margin-top: 2.4rem; transition: opacity .5s; }
+  .envelope.open + .hint { opacity: 0; }
+
+  /* ---------- numbers ---------- */
+  .units {
+    display: grid; grid-template-columns: repeat(6, auto);
+    justify-content: center; gap: 1.2rem clamp(1rem, 3vw, 2.4rem);
+    margin-top: 1.8rem; opacity: 0;
+  }
+  .units.clock { grid-template-columns: repeat(4, auto); }
+  .num {
+    display: block;
+    font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 500; line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--champagne);
+  }
+  .lbl { display: block; font-style: italic; color: var(--soft); font-size: 1.05rem; margin-top: .4rem; }
+  @media (max-width: 560px) { .units { grid-template-columns: repeat(3, auto); } }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    font: inherit; font-size: 1.15rem; font-style: italic;
+    color: var(--champagne);
+    background: rgba(245, 227, 196, .06);
+    border: 1px solid rgba(245, 227, 196, .38);
+    border-radius: 999px;
+    padding: .6rem 1.7rem;
+    cursor: pointer;
+    transition: background .3s, border-color .3s;
+  }
+  .btn:hover { background: rgba(245, 227, 196, .14); border-color: rgba(245, 227, 196, .75); }
+  .btn.primary { background: linear-gradient(100deg, rgba(228,138,160,.35), rgba(143,29,60,.45)); border-color: rgba(246,198,207,.6); }
+  .btn.primary:hover { background: linear-gradient(100deg, rgba(228,138,160,.5), rgba(143,29,60,.6)); }
+  #s-countdown .btn { margin-top: 2.2rem; opacity: 0; }
+  #s-countdown.is-active .btn { animation: rise 1s 3s both; }
+  :focus-visible { outline: 2px solid var(--blush); outline-offset: 4px; }
+
+  .controls {
+    position: fixed; left: 0; right: 0; bottom: max(2rem, env(safe-area-inset-bottom));
+    z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+    opacity: 0; pointer-events: none; transition: opacity .6s;
+  }
+  .controls.show { opacity: 1; pointer-events: auto; }
+  .controls .btn { transition: opacity .5s, background .3s, border-color .3s; }
+  .controls.no-next .btn { opacity: 0; pointer-events: none; }
+  .dots { display: flex; gap: .6rem; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(246,198,207,.25); transition: background .4s, transform .4s; }
+  .dots i.on { background: var(--blush); transform: scale(1.4); }
+
+  .music {
+    position: fixed; top: max(1rem, env(safe-area-inset-top)); right: 1rem; z-index: 4;
+    font-size: 1rem; padding: .4rem 1.1rem;
+  }
+
+  /* ---------- finale ---------- */
+  .finale { align-content: end; padding-bottom: max(5vh, 2rem); }
+  .finale .script { font-size: clamp(2.7rem, 8vw, 5.6rem); line-height: 1.3; }
+  .finale.is-active .script { animation-delay: 2.6s; }
+  .finale.is-active .note { animation-delay: 4.2s; max-width: 36ch; }
+  .sign { font-family: var(--script); font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.4; color: var(--blush); margin-top: 1rem; opacity: 0; }
+  .finale-actions { margin-top: 1.4rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; opacity: 0; }
+  .finale-actions p { font-style: italic; color: var(--soft); font-size: 1rem; }
+  .link { font: inherit; font-size: 1rem; font-style: italic; color: var(--champagne); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(245,227,196,.4); cursor: pointer; padding: .3rem .6rem; }
+  .finale.is-active .sign { animation: rise 1s 5s both; }
+  .finale.is-active .finale-actions { animation: rise 1s 6s both; }
+  .year-static { display: none; }
+  .still *, .still *::before { animation-duration: .001s !important; animation-delay: 0s !important; transition: none !important; }
+
+  /* ---------- text editor (only with ?edit) ---------- */
+  .editor {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(var(--panel), 100%);
+    z-index: 20;
+    display: flex; flex-direction: column;
+    background: rgba(24, 12, 38, .97);
+    border-left: 1px solid rgba(245, 227, 196, .14);
+    font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+    font-synthesis: weight;
+    color: #f3e6d8;
+    color-scheme: dark;
+    user-select: text;
+  }
+  .editor[hidden] { display: none; }
+  body.editing .scene, body.editing .controls { right: var(--panel); }
+  body.editing .music { right: calc(var(--panel) + 1rem); }
+  .ed-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid rgba(245,227,196,.1); }
+  .ed-head h2 { font-size: 1.05rem; font-weight: 600; }
+  .ed-body { flex: 1; overflow: auto; padding: .4rem 1.2rem 1.4rem; overscroll-behavior: contain; }
+  .ed-tip { font-size: .88rem; line-height: 1.55; color: rgba(243,230,216,.78); margin: .6rem 0 .8rem; }
+  .ed-tip code { font-family: ui-monospace, Menlo, monospace; background: rgba(255,255,255,.09); padding: .05em .35em; border-radius: 4px; color: #ffd1dc; }
+  .editor details { border-top: 1px solid rgba(245,227,196,.1); }
+  .editor summary { cursor: pointer; font-weight: 600; font-size: .95rem; padding: .85rem 0; }
+  .editor details > div { padding-bottom: .8rem; }
+  .field { display: block; margin: .65rem 0; }
+  .field[hidden] { display: none; }
+  .field > span { display: block; font-size: .8rem; color: rgba(243,230,216,.7); margin-bottom: .3rem; }
+  .editor input[type="text"], .editor input[type="datetime-local"], .editor textarea, .editor select {
+    width: 100%; font: inherit; font-size: 1rem; color: #fff;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(245,227,196,.22); border-radius: 8px;
+    padding: .55rem .7rem;
+  }
+  .editor textarea { resize: vertical; min-height: 4.6rem; line-height: 1.45; }
+  .editor input:focus, .editor textarea:focus, .editor select:focus { outline: none; border-color: #f2a9b6; box-shadow: 0 0 0 3px rgba(242,169,182,.2); }
+  .ed-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .page-card { border: 1px solid rgba(245,227,196,.14); border-radius: 10px; padding: .1rem .85rem .5rem; margin: .7rem 0; }
+  .page-card header { display: flex; justify-content: space-between; align-items: center; padding-top: .55rem; font-size: .85rem; font-weight: 600; }
+  .ed-btn { font: inherit; font-size: .9rem; color: #f3e6d8; background: rgba(255,255,255,.07); border: 1px solid rgba(245,227,196,.25); border-radius: 8px; padding: .5rem .9rem; cursor: pointer; }
+  .ed-btn:hover { background: rgba(255,255,255,.13); }
+  .ed-btn.primary { background: #c4445f; border-color: #c4445f; color: #fff; font-weight: 600; }
+  .ed-btn.primary:hover { background: #d4506c; }
+  .ed-btn.quiet { background: none; border: 0; color: #f6c6cf; padding: .3rem .2rem; text-decoration: underline; text-underline-offset: 3px; }
+  .ed-note { font-size: .8rem; line-height: 1.5; color: rgba(243,230,216,.65); margin-top: .4rem; }
+  .ed-foot { padding: .9rem 1.2rem; border-top: 1px solid rgba(245,227,196,.1); display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .ed-status { width: 100%; font-size: .8rem; color: rgba(243,230,216,.65); min-height: 1.2em; }
+  .edit-toggle { position: fixed; top: max(1rem, env(safe-area-inset-top)); left: 1rem; z-index: 20; font-family: system-ui, -apple-system, sans-serif; font-style: normal; font-size: .95rem; padding: .45rem 1.1rem; }
+  @media (max-width: 800px) {
+    :root { --panel: 0px; }
+    .editor { top: auto; width: 100%; height: 56vh; border-left: 0; border-top: 1px solid rgba(245,227,196,.18); border-radius: 16px 16px 0 0; }
+    body.editing .scene { bottom: 56vh; padding-bottom: 5.5rem; }
+    body.editing .controls { bottom: calc(56vh + .8rem); }
+    body.editing .music { right: 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene, .scene.is-active { transition: opacity .4s, visibility 0s; transform: none; filter: none; }
+    .is-active .lead, .is-active .script, .is-active .note, .is-active .units, .is-active .swash path,
+    .finale.is-active .sign, .finale.is-active .finale-actions, #s-countdown.is-active .btn { animation-duration: .01s; animation-delay: 0s !important; }
+    .seal { animation: none; }
+    .year-static { display: block; font-size: clamp(4rem, 16vw, 9rem); font-style: italic; font-weight: 500; color: var(--champagne); line-height: 1; margin-bottom: 1rem; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+  <section class="scene is-active" id="s-envelope" data-kind="envelope">
+    <div class="inner">
+      <p class="to" data-t="envelopeTo"></p>
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-letter"><b data-t="envelopeCard"></b><small>2027</small></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <button class="seal" id="seal" aria-label="Open the letter">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-11-7-11-15a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 8-11 15-11 15z"/></svg>
+        </button>
+      </div>
+      <p class="hint" data-t="envelopeHint"></p>
+    </div>
+  </section>
+
+  <!-- letter pages are added here from the text settings -->
+
+  <section class="scene" id="s-together" data-kind="step">
+    <div class="inner">
+      <p class="lead" data-t="togetherLead"></p>
+      <div class="units" id="together"></div>
+      <p class="note" data-t="togetherNote"></p>
+    </div>
+  </section>
+
+  <section class="scene" id="s-countdown" data-kind="countdown">
+    <div class="inner">
+      <p class="lead" id="cd-lead"></p>
+      <div class="units clock" id="countdown"></div>
+      <p class="note" id="cd-note"></p>
+      <button class="btn primary" id="celebrate"></button>
+    </div>
+  </section>
+
+  <section class="scene finale" id="s-finale" data-kind="finale">
+    <div class="inner">
+      <p class="year-static">2027</p>
+      <h1 class="script" data-t="finaleTitle"></h1>
+      <p class="note" data-t="finaleMessage"></p>
+      <p class="sign" data-t="signature"></p>
+      <div class="finale-actions">
+        <p data-t="tapHint"></p>
+        <button class="link" id="again" data-t="readAgain"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="controls" id="controls" aria-label="Letter navigation">
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <button class="btn" id="next" data-t="continueButton"></button>
+</nav>
+<button class="btn music" id="music" hidden></button>
+
+<!--
+  HOW TO CHANGE THE TEXT
+  Easiest: open this file in your browser and add  ?edit  to the end of the address, e.g.
+      file:///.../index.html?edit
+  A panel opens where you can type every line in any language, pick a font for your
+  language, add a song, and then click "Download for her" to save the finished page.
+
+  You can also edit the values below by hand (keep the quotes and commas).
+  {name} is replaced by her name and {from} by yours.
+-->
+<script>
+window.LETTER = /*CONFIG-START*/{
+  "herName": "Chinni maaaaa",
+  "yourName": "Yogesh",
+  "togetherSince": "2024-10-03T00:00",
+  "font": "auto",
+  "customFont": "",
+  "music": "",
+  "musicName": "",
+  "pageTitle": "For {name}, Happy New Year 2027",
+  "envelopeTo": "For {name}",
+  "envelopeCard": "Happy new year chinni maaa",
+  "envelopeHint": "Tap the seal to open",
+  "chapters": [
+    { "lead": "Before the clock strikes twelve,", "word": "a little letter", "note": "for the one who made this year the most beautiful of my life." },
+    { "lead": "Thank you for", "word": "the years", "note": "Every one of them is warmer because you were in it." },
+    { "lead": "Thank you for", "word": "the months", "note": "Each one felt like a page I would happily read again." },
+    { "lead": "Thank you for", "word": "the days", "note": "Even the ordinary ones. Especially the ordinary ones." },
+    { "lead": "Thank you for", "word": "every moment", "note": "Your laugh, your quiet, the way you reach for my hand without thinking." },
+    { "lead": "And for", "word": "everything", "note": "You made all of it beautiful. You make me better." }
+  ],
+  "togetherLead": "We've been us for",
+  "togetherNote": "and I would choose every single one of those seconds again.",
+  "units": {
+    "year": ["year", "years"],
+    "month": ["month", "months"],
+    "day": ["day", "days"],
+    "hour": ["hour", "hours"],
+    "minute": ["minute", "minutes"],
+    "second": ["second", "seconds"]
+  },
+  "countdownLead": "2027 arrives in",
+  "countdownNote": "and I want to spend its very first second with you.",
+  "celebrateButton": "Celebrate now",
+  "midnightLead": "The clock has struck twelve.",
+  "midnightNote": "Our new year is here. Come and see.",
+  "midnightButton": "Light up 2027",
+  "finaleTitle": "Happy New Year, {name}",
+  "finaleMessage": "Thank you for being mine, for the years, the months, the days and everything in between. Here's to all of 2027, together.",
+  "signature": "Forever yours, {from}",
+  "tapHint": "Tap anywhere to light up the sky",
+  "readAgain": "Read it again",
+  "continueButton": "Continue",
+  "musicPause": "Pause music",
+  "musicPlay": "Play music"
+}/*CONFIG-END*/;
+</script>
+
+<script>
+(() => {
+  /* ---------- settings ---------- */
+  const M1 = "/*CONFIG" + "-START*/", M2 = "/*CONFIG" + "-END*/";
+  const PRISTINE = "<!doctype html>\n" + document.documentElement.outerHTML;
+  const BAKED = JSON.parse(JSON.stringify(window.LETTER));
+  const STORE = "new-year-2027-letter";
+  const params = new URLSearchParams(location.search);
+  const editMode = params.has("edit");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const NEW_YEAR = new Date(2027, 0, 1, 0, 0, 0);
+
+  const merge = (base, over = {}) => ({ ...base, ...over, units: { ...base.units, ...(over.units || {}) } });
+  let cfg = merge(BAKED);
+  let draftNotice = "";
+  if (editMode) {
+    try {
+      const draft = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (draft) cfg = merge(BAKED, draft);
+    } catch (e) {}
+  }
+
+  const herName = () => params.get("name") || cfg.herName || "";
+  const yourName = () => params.get("from") || cfg.yourName || "";
+  const sinceDate = () => new Date(params.get("since") || cfg.togetherSince);
+  const validSince = () => { const d = sinceDate(); return !isNaN(d) && d < new Date(); };
+  const fill = s => String(s ?? "")
+    .replace(/\{name\}/g, herName())
+    .replace(/[\s,،、]*\{from\}/g, m => yourName() ? m.replace("{from}", yourName()) : "");
+
+  const $ = (s, el = document) => el.querySelector(s);
+  function setText(el, str) {
+    if (!el) return;
+    const t = fill(str);
+    el.textContent = t;
+    el.dir = "auto";
+    if (el.classList.contains("script")) el.classList.toggle("long", [...t].length > 14);
+  }
+
+  /* ---------- fonts for other languages ---------- */
+  const FONTS = {
+    auto:      { label: "Automatic (fonts already on the device)" },
+    tamil:     { label: "தமிழ்  Tamil",               head: "Kavivanar",          body: "Noto Serif Tamil" },
+    telugu:    { label: "తెలుగు  Telugu",              head: "Gurajada",           body: "Noto Serif Telugu" },
+    hindi:     { label: "हिन्दी / मराठी  Devanagari",     head: "Kalam",              body: "Tiro Devanagari Hindi" },
+    malayalam: { label: "മലയാളം  Malayalam",          head: "Manjari",            body: "Noto Serif Malayalam" },
+    kannada:   { label: "ಕನ್ನಡ  Kannada",              head: "Tiro Kannada",       body: "Tiro Kannada" },
+    bengali:   { label: "বাংলা  Bengali",               head: "Galada",             body: "Tiro Bangla" },
+    gujarati:  { label: "ગુજરાતી  Gujarati",            head: "Noto Serif Gujarati", body: "Noto Serif Gujarati" },
+    punjabi:   { label: "ਪੰਜਾਬੀ  Punjabi",              head: "Tiro Gurmukhi",      body: "Tiro Gurmukhi" },
+    urdu:      { label: "اردو  Urdu / Arabic",          head: "Noto Nastaliq Urdu", body: "Noto Naskh Arabic" },
+    custom:    { label: "Another Google Font (type its name)" }
+  };
+  function applyFont() {
+    const f = FONTS[cfg.font] || FONTS.auto;
+    let head = f.head, body = f.body;
+    if (cfg.font === "custom") head = body = (cfg.customFont || "").trim();
+    const fams = [...new Set([head, body].filter(Boolean))];
+    let link = document.getElementById("lang-font");
+    if (fams.length) {
+      if (!link) { link = document.createElement("link"); link.rel = "stylesheet"; link.id = "lang-font"; document.head.append(link); }
+      link.href = "https://fonts.googleapis.com/css2?" + fams.map(n => "family=" + encodeURIComponent(n).replace(/%20/g, "+")).join("&") + "&display=swap";
+    } else if (link) link.remove();
+    const q = n => n ? `"${n.replace(/["\\]/g, "")}", ` : "";
+    const root = document.documentElement.style;
+    root.setProperty("--script", `"Pinyon Script", ${q(head)}"Snell Roundhand", "Apple Chancery", cursive`);
+    root.setProperty("--serif", `"Cormorant Garamond", "Cormorant", ${q(body)}Garamond, "Times New Roman", serif`);
+  }
+
+  /* ---------- letter pages ---------- */
+  const together = $("#s-together");
+  function makeChapter(i) {
+    const s = document.createElement("section");
+    s.className = "scene chapter"; s.dataset.kind = "step"; s.dataset.i = i;
+    s.innerHTML = `<div class="inner"><p class="lead"></p><h2 class="script"></h2>
+      <svg class="swash" viewBox="0 0 300 24" aria-hidden="true"><path pathLength="1" d="M8 15 C 66 4, 124 22, 180 12 S 272 5, 294 13"/></svg>
+      <p class="note"></p></div>`;
+    s.inert = true;
+    return s;
+  }
+  function renderChapter(i) {
+    const s = $(`.scene.chapter[data-i="${i}"]`), c = cfg.chapters[i];
+    if (!s || !c) return;
+    setText($(".lead", s), c.lead);
+    setText($(".script", s), c.word);
+    setText($(".note", s), c.note);
+  }
+  function buildChapters() {
+    document.querySelectorAll(".scene.chapter").forEach(s => s.remove());
+    cfg.chapters.forEach((c, i) => { together.before(makeChapter(i)); renderChapter(i); });
+    refreshScenes();
+  }
+
+  function renderStatic() {
+    document.querySelectorAll("[data-t]").forEach(el => setText(el, cfg[el.dataset.t]));
+    document.title = fill(cfg.pageTitle) || "Happy New Year 2027";
+    if (audio) setText(musicBtn, audio.paused ? cfg.musicPlay : cfg.musicPause);
+  }
+
+  /* ---------- navigation ---------- */
+  let scenes = [], progressScenes = [], cur = 0, lock = 0;
+  const controls = $("#controls"), dots = $("#dots");
+
+  function updateControls() {
+    const s = scenes[cur], kind = s.dataset.kind;
+    controls.classList.toggle("show", kind === "step" || kind === "countdown");
+    controls.classList.toggle("no-next", kind !== "step");
+    [...dots.children].forEach((d, k) => d.classList.toggle("on", progressScenes[k] === s));
+  }
+  function refreshScenes() {
+    const ok = validSince();
+    let active = $(".scene.is-active");
+    together.hidden = !ok;
+    if (active && active.hidden) { active.classList.remove("is-active"); active = null; }
+    const before = cur;
+    scenes = [...document.querySelectorAll(".scene")].filter(s => !s.hidden);
+    cur = scenes.indexOf(active);
+    if (cur < 0) { cur = Math.min(before, scenes.length - 1); scenes[cur].classList.add("is-active"); }
+    scenes.forEach((s, k) => { s.inert = k !== cur; });
+    progressScenes = scenes.filter(s => s.dataset.kind === "step" || s.dataset.kind === "countdown");
+    dots.replaceChildren(...progressScenes.map(() => document.createElement("i")));
+    updateControls();
+  }
+  function go(i) {
+    if (i === cur || i < 0 || i >= scenes.length) return;
+    const prev = scenes[cur];
+    prev.classList.remove("is-active");
+    prev.classList.add("is-leaving");
+    prev.inert = true;
+    setTimeout(() => prev.classList.remove("is-leaving"), 1100);
+    if (prev.id === "s-finale") stopFinale();
+    const s = scenes[i];
+    s.classList.add("is-active");
+    s.inert = false;
+    cur = i;
+    lock = performance.now();
+    updateControls();
+    if (s.dataset.kind === "finale") startFinale();
+    if (s.dataset.kind === "countdown") tick();
+  }
+  const goTo = el => { const i = scenes.indexOf(el); if (i >= 0) go(i); };
+  const next = () => { if (performance.now() - lock > 650) go(cur + 1); };
+  const prev = () => { if (cur > 1 && scenes[cur].dataset.kind !== "finale") go(cur - 1); };
+
+  $("#next").addEventListener("click", next);
+  $("#celebrate").addEventListener("click", () => goTo($("#s-finale")));
+  $("#again").addEventListener("click", () => { stopFinale(); go(1); });
+
+  const UI = "button, a, input, textarea, select, label, summary, .editor, .edit-toggle";
+  document.addEventListener("click", e => {
+    if (e.target.closest(UI)) return;
+    const kind = scenes[cur].dataset.kind;
+    if (kind === "envelope") openEnvelope();
+    else if (kind === "step") next();
+    else if (kind === "finale" && !reduce) launch(e.clientX, e.clientY, Math.random() < .35 ? "heart" : "burst");
+  });
+  document.addEventListener("keydown", e => {
+    if (e.target.closest(UI) || e.target.isContentEditable) return;
+    const kind = scenes[cur].dataset.kind;
+    if (["ArrowRight", " ", "Enter"].includes(e.key)) {
+      e.preventDefault();
+      if (kind === "envelope") openEnvelope(); else if (kind === "step") next();
+    }
+    if (e.key === "ArrowLeft") prev();
+  });
+
+  /* ---------- envelope + music ---------- */
+  let opened = false, audio = null;
+  const musicBtn = $("#music");
+  function openEnvelope() {
+    if (opened) return;
+    opened = true;
+    $("#envelope").classList.add("open");
+    if (cfg.music) {
+      audio = new Audio(cfg.music);
+      audio.loop = true; audio.volume = .6;
+      audio.play().then(() => { musicBtn.hidden = false; setText(musicBtn, cfg.musicPause); }).catch(() => {});
+    }
+    setTimeout(() => go(1), reduce ? 600 : 2300);
+  }
+  $("#seal").addEventListener("click", openEnvelope);
+  musicBtn.addEventListener("click", () => {
+    if (!audio) return;
+    if (audio.paused) audio.play(); else audio.pause();
+    setText(musicBtn, audio.paused ? cfg.musicPlay : cfg.musicPause);
+  });
+
+  /* ---------- counters ---------- */
+  const unitLabel = (n, u) => { const l = cfg.units[u] || [u, u]; return Number(n) === 1 ? l[0] : l[1]; };
+  const pad = n => String(n).padStart(2, "0");
+  function renderUnits(el, list) {
+    el.replaceChildren(...list.map(([n, label]) => {
+      const d = document.createElement("div"); d.className = "unit";
+      const a = document.createElement("span"); a.className = "num"; a.textContent = n;
+      const b = document.createElement("span"); b.className = "lbl"; b.textContent = label; b.dir = "auto";
+      d.append(a, b); return d;
+    }));
+  }
+  function addMonths(date, n) {
+    const d = new Date(date), day = d.getDate();
+    d.setDate(1); d.setMonth(d.getMonth() + n);
+    d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+    return d;
+  }
+  function togetherParts(from, to) {
+    let months = (to.getFullYear() - from.getFullYear()) * 12 + to.getMonth() - from.getMonth();
+    if (addMonths(from, months) > to) months--;
+    let rest = Math.floor((to - addMonths(from, months)) / 1000);
+    const days = Math.floor(rest / 86400); rest %= 86400;
+    const hours = Math.floor(rest / 3600); rest %= 3600;
+    return [[Math.floor(months / 12), "year"], [months % 12, "month"], [days, "day"],
+            [hours, "hour"], [Math.floor(rest / 60), "minute"], [rest % 60, "second"]];
+  }
+
+  const togetherEl = $("#together"), cdEl = $("#countdown");
+  let celebrated = false;
+  function tick() {
+    const now = new Date();
+    if (validSince()) renderUnits(togetherEl, togetherParts(sinceDate(), now).map(([n, u]) => [n, unitLabel(n, u)]));
+    const left = Math.max(0, Math.floor((NEW_YEAR - now) / 1000));
+    if (left > 0) {
+      const d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+      renderUnits(cdEl, [...(d ? [[d, unitLabel(d, "day")]] : []), [pad(h), unitLabel(h, "hour")], [pad(m), unitLabel(m, "minute")], [pad(s), unitLabel(s, "second")]]);
+      setText($("#cd-lead"), cfg.countdownLead);
+      setText($("#cd-note"), cfg.countdownNote);
+      setText($("#celebrate"), cfg.celebrateButton);
+    } else {
+      cdEl.hidden = true;
+      setText($("#cd-lead"), cfg.midnightLead);
+      setText($("#cd-note"), cfg.midnightNote);
+      setText($("#celebrate"), cfg.midnightButton);
+      if (!celebrated && scenes[cur].id === "s-countdown" && !editMode) { celebrated = true; goTo($("#s-finale")); }
+    }
+  }
+
+  /* ---------- canvases ---------- */
+  const sky = $("#sky"), sctx = sky.getContext("2d");
+  const fx = $("#fx"), fctx = fx.getContext("2d");
+  let W = 0, H = 0, DPR = 1, stars = [], lanterns = [], shooting = null, lanternsOn = false;
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    for (const [c, ctx] of [[sky, sctx], [fx, fctx]]) {
+      c.width = W * DPR; c.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    const count = Math.min(520, Math.round(W * H / 2600));
+    const tints = ["#fff6ea", "#ffdfe6", "#e9e4ff"];
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * W, y: H * Math.pow(Math.random(), 1.7),
+      r: .3 + Math.random() * 1.2, a: .35 + Math.random() * .6,
+      sp: .6 + Math.random() * 2.2, ph: Math.random() * 7,
+      c: tints[(Math.random() * 3) | 0]
+    }));
+    if (reduce) drawSky(0, 0);
+    if (textParticles.length) retargetText();
+  }
+
+  function drawSky(t, dt) {
+    sctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      sctx.globalAlpha = reduce ? s.a : s.a * (.55 + .45 * Math.sin(t * s.sp + s.ph));
+      sctx.fillStyle = s.c;
+      sctx.beginPath(); sctx.arc(s.x, s.y, s.r, 0, 6.283); sctx.fill();
+    }
+    if (reduce) { sctx.globalAlpha = 1; return; }
+
+    if (!shooting && Math.random() < dt * .07) {
+      shooting = { x: W * (.3 + Math.random() * .7), y: H * Math.random() * .3, vx: -(520 + Math.random() * 300), vy: 170 + Math.random() * 120, life: 1 };
+    }
+    if (shooting) {
+      const s = shooting;
+      s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt * 1.3;
+      const tx = s.x - s.vx * .14, ty = s.y - s.vy * .14;
+      const g = sctx.createLinearGradient(s.x, s.y, tx, ty);
+      g.addColorStop(0, "rgba(255,240,230,.9)"); g.addColorStop(1, "rgba(255,200,220,0)");
+      sctx.globalAlpha = Math.max(0, s.life);
+      sctx.strokeStyle = g; sctx.lineWidth = 1.4;
+      sctx.beginPath(); sctx.moveTo(s.x, s.y); sctx.lineTo(tx, ty); sctx.stroke();
+      if (s.life <= 0) shooting = null;
+    }
+
+    if (lanternsOn && lanterns.length < 16 && Math.random() < dt * 1.1) {
+      const s = 5 + Math.random() * 10;
+      lanterns.push({ x: W * (.05 + Math.random() * .9), y: H + 40, s, vy: 8 + s * 2.2, ph: Math.random() * 7 });
+    }
+    for (let i = lanterns.length - 1; i >= 0; i--) {
+      const l = lanterns[i];
+      l.y -= l.vy * dt;
+      l.x += Math.sin(t * .4 + l.ph) * .12;
+      if (l.y < -60) { lanterns.splice(i, 1); continue; }
+      const flick = .8 + .2 * Math.sin(t * 7 + l.ph * 3);
+      const depth = l.s / 15;
+      const g = sctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.s * 3.4);
+      g.addColorStop(0, `rgba(255,186,120,${.38 * flick})`); g.addColorStop(1, "rgba(255,140,110,0)");
+      sctx.globalAlpha = .45 + depth * .55;
+      sctx.fillStyle = g;
+      sctx.beginPath(); sctx.arc(l.x, l.y, l.s * 3.4, 0, 6.283); sctx.fill();
+      const body = sctx.createLinearGradient(0, l.y - l.s * .7, 0, l.y + l.s * .7);
+      body.addColorStop(0, "#f7a978"); body.addColorStop(1, `rgba(255,236,190,${flick})`);
+      sctx.fillStyle = body;
+      sctx.beginPath();
+      if (sctx.roundRect) sctx.roundRect(l.x - l.s * .45, l.y - l.s * .65, l.s * .9, l.s * 1.3, l.s * .22);
+      else sctx.rect(l.x - l.s * .45, l.y - l.s * .65, l.s * .9, l.s * 1.3);
+      sctx.fill();
+    }
+    sctx.globalAlpha = 1;
+  }
+
+  /* ---------- fireworks ---------- */
+  const PALETTE = ["#ffd1dc", "#ff9eb5", "#f7c59f", "#fff1d6", "#e9668b", "#d4b4ff"];
+  const TEXT_COLORS = ["#fff1d6", "#ffd1dc", "#ffb3c4", "#f7c59f"];
+  let rockets = [], particles = [], textParticles = [], fxOn = false, timers = [], pendingText = null, textGeom = null;
+  const scale = () => Math.max(.7, Math.min(1.3, Math.min(W, H) / 800));
+  const pick = a => a[(Math.random() * a.length) | 0];
+
+  function launch(tx, ty, type = "burst") {
+    const sx = tx + (Math.random() - .5) * W * .12;
+    rockets.push({ sx, sy: H + 10, x: sx, y: H + 10, tx, ty, t: 0, dur: .9 + Math.random() * .35, type, color: pick(PALETTE) });
+  }
+
+  const stage = () => {
+    const editing = document.body.classList.contains("editing");
+    if (!editing) return { w: W, h: H };
+    return W > 800 ? { w: W - 420, h: H } : { w: W, h: H * .44 };
+  };
+  const textGeometry = () => {
+    const st = stage();
+    return { cx: st.w / 2, cy: st.h * (st.h < 520 ? .22 : .27), fs: Math.min(st.w * .36, st.h * .26) };
+  };
+  function textPoints() {
+    const geom = textGeometry(), fs = geom.fs;
+    const font = `italic 500 ${fs}px "Cormorant Garamond", Georgia, serif`;
+    const oc = document.createElement("canvas"), o = oc.getContext("2d", { willReadFrequently: true });
+    o.font = font;
+    const w = Math.ceil(o.measureText("2027").width + fs * .4), h = Math.ceil(fs * 1.25);
+    oc.width = w; oc.height = h;
+    o.font = font; o.fillStyle = "#fff"; o.textAlign = "center"; o.textBaseline = "middle";
+    o.fillText("2027", w / 2, h / 2);
+    const data = o.getImageData(0, 0, w, h).data;
+    const gap = Math.max(3, Math.round(fs / 40)), pts = [];
+    for (let y = 0; y < h; y += gap)
+      for (let x = 0; x < w; x += gap)
+        if (data[(y * w + x) * 4 + 3] > 140) pts.push({ x: geom.cx - w / 2 + x, y: geom.cy - h / 2 + y });
+    return { pts, gap, geom };
+  }
+  function retargetText() {
+    const g = textGeometry(), k = g.fs / textGeom.fs;
+    for (const p of textParticles) { p.tx = g.cx + (p.tx - textGeom.cx) * k; p.ty = g.cy + (p.ty - textGeom.cy) * k; p.size *= k; }
+    textGeom = g;
+  }
+
+  function flash(x, y, r) {
+    const g = fctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(255,235,225,.55)"); g.addColorStop(1, "rgba(255,180,200,0)");
+    fctx.globalAlpha = 1; fctx.fillStyle = g;
+    fctx.beginPath(); fctx.arc(x, y, r, 0, 6.283); fctx.fill();
+  }
+
+  function explode(r) {
+    const k = scale();
+    flash(r.x, r.y, 70 * k);
+    if (r.type === "text") {
+      const { pts, gap, geom } = pendingText || textPoints();
+      pendingText = null; textGeom = geom;
+      for (const q of pts) {
+        const a = Math.random() * 6.283, sp = (2 + Math.random() * 6) * k;
+        textParticles.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, tx: q.x, ty: q.y,
+          age: 0, hold: .35 + Math.random() * .35, size: Math.max(1.1, gap * .3), ph: Math.random() * 7, color: pick(TEXT_COLORS) });
+      }
+      return;
+    }
+    if (r.type === "heart") {
+      const s = Math.min(W, H) / 900 * .4 * (.85 + Math.random() * .3);
+      const addRing = (n, m, color) => {
+        for (let i = 0; i < n; i++) {
+          const t = i / n * 6.283;
+          const hx = 16 * Math.sin(t) ** 3;
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          particles.push({ x: r.x, y: r.y, vx: hx * s * m + (Math.random() - .5) * .2, vy: hy * s * m + (Math.random() - .5) * .2,
+            life: 1, decay: .008 + Math.random() * .004, fr: .955, g: .012, size: 1.8 * k, color });
+        }
+      };
+      addRing(120, 1, Math.random() < .5 ? "#ff9eb5" : "#ffd1dc");
+      addRing(56, .55, "#fff1d6");
+      return;
+    }
+    const n = 110 + (Math.random() * 50 | 0), alt = pick(PALETTE);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.283, sp = (1.2 + Math.sqrt(Math.random()) * 4.6) * k;
+      particles.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, decay: .009 + Math.random() * .007, fr: .972, g: .035, size: 1.7 * k,
+        color: Math.random() < .25 ? alt : r.color });
+    }
+  }
+
+  function drawFx(t, dt) {
+    const f = dt * 60;
+    fctx.globalCompositeOperation = "destination-out";
+    fctx.fillStyle = `rgba(0,0,0,${Math.min(1, .24 * f)})`;
+    fctx.fillRect(0, 0, W, H);
+    fctx.globalCompositeOperation = "lighter";
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.t += dt;
+      const k = Math.min(1, r.t / r.dur), e = 1 - (1 - k) ** 3;
+      r.x = r.sx + (r.tx - r.sx) * e;
+      r.y = r.sy + (r.ty - r.sy) * e;
+      particles.push({ x: r.x, y: r.y, vx: (Math.random() - .5) * .5, vy: Math.random() * .6, life: .7, decay: .045, fr: .96, g: .02, size: 1.3, color: "#ffc9a8" });
+      fctx.globalAlpha = 1; fctx.fillStyle = "#fff3e6";
+      fctx.beginPath(); fctx.arc(r.x, r.y, 2, 0, 6.283); fctx.fill();
+      if (k >= 1) { explode(r); rockets.splice(i, 1); }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      const fr = Math.pow(p.fr, f);
+      p.vx *= fr; p.vy = p.vy * fr + p.g * f;
+      p.x += p.vx * f; p.y += p.vy * f;
+      p.life -= p.decay * f;
+      if (p.life <= 0) { particles[i] = particles[particles.length - 1]; particles.pop(); continue; }
+      fctx.globalAlpha = Math.min(1, p.life * 1.2);
+      fctx.fillStyle = p.color;
+      fctx.beginPath(); fctx.arc(p.x, p.y, p.size * (.5 + p.life * .5), 0, 6.283); fctx.fill();
+    }
+
+    const home = Math.min(1, .065 * f);
+    for (const p of textParticles) {
+      p.age += dt;
+      if (p.age < p.hold) {
+        const fr = Math.pow(.93, f);
+        p.vx *= fr; p.vy *= fr; p.x += p.vx * f; p.y += p.vy * f;
+      } else {
+        p.x += (p.tx - p.x) * home; p.y += (p.ty - p.y) * home;
+      }
+      fctx.globalAlpha = .55 + .45 * Math.sin(t * 2.6 + p.ph);
+      fctx.fillStyle = p.color;
+      fctx.beginPath(); fctx.arc(p.x, p.y, p.size, 0, 6.283); fctx.fill();
+    }
+    fctx.globalAlpha = 1;
+    fctx.globalCompositeOperation = "source-over";
+  }
+
+  function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function startFinale() {
+    lanternsOn = true;
+    if (reduce) return;
+    stopFinale();
+    fxOn = true;
+    document.fonts.load('italic 500 100px "Cormorant Garamond"').catch(() => {}).finally(() => { pendingText = textPoints(); });
+    later(200, () => { const st = stage(); launch(st.w * .22, st.h * .3); });
+    later(750, () => { const st = stage(); launch(st.w * .78, st.h * .24, "heart"); });
+    later(1400, () => { const g = textGeometry(); launch(g.cx, g.cy, "text"); });
+    later(3800, autoShow);
+  }
+  function autoShow() {
+    if (!document.hidden) {
+      const left = Math.random() < .5;
+      const x = W * (left ? .07 + Math.random() * .23 : .7 + Math.random() * .23);
+      launch(x, H * (.1 + Math.random() * .3), Math.random() < .3 ? "heart" : "burst");
+    }
+    later(1300 + Math.random() * 1600, autoShow);
+  }
+  function stopFinale() {
+    timers.forEach(clearTimeout); timers = [];
+    fxOn = false; rockets = []; particles = []; textParticles = [];
+    fctx.clearRect(0, 0, W, H);
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000);
+    last = now;
+    drawSky(now / 1000, dt);
+    if (fxOn) drawFx(now / 1000, dt);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- text editor (open the page with ?edit) ---------- */
+  function buildEditor() {
+    const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+    const status = el("p", { className: "ed-status", role: "status" });
+    let saveTimer;
+    function save(msg = "Saved in this browser.") {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        const out = { ...cfg };
+        if (out.music && out.music.startsWith("data:")) delete out.music;   // songs are too big to keep in the draft
+        try { localStorage.setItem(STORE, JSON.stringify(out)); status.textContent = msg + (draftNotice ? " " + draftNotice : ""); }
+        catch (e) { status.textContent = "Couldn't save the draft in this browser. Download the file to keep your changes."; }
+      }, 250);
+    }
+    function changed() { renderStatic(); tick(); save(); }
+
+    function field(label, get, set, { long = false, type = "text", onFocus } = {}) {
+      const input = long ? el("textarea", { rows: 3 }) : el("input", { type });
+      input.value = get() ?? "";
+      input.dir = "auto";
+      input.addEventListener("input", () => { set(input.value); changed(); });
+      if (onFocus) input.addEventListener("focus", onFocus);
+      return el("label", { className: "field" }, el("span", { textContent: label }), input);
+    }
+    const key = (k, label, opts) => field(label, () => cfg[k], v => { cfg[k] = v; }, opts);
+    function section(title, scene, kids, open = false) {
+      const body = el("div", {}, ...kids);
+      const d = el("details", { open }, el("summary", { textContent: title }), body);
+      if (scene) d.addEventListener("focusin", e => { if (!e.target.closest(".page-card")) goTo(scene()); });
+      return d;
+    }
+
+    // letter pages
+    const pagesBox = el("div");
+    function buildPages() {
+      pagesBox.replaceChildren(...cfg.chapters.map((c, i) => {
+        const show = () => goTo($(`.scene.chapter[data-i="${i}"]`));
+        const remove = el("button", { className: "ed-btn quiet", type: "button", textContent: "Remove page" });
+        remove.addEventListener("click", () => { cfg.chapters.splice(i, 1); buildChapters(); buildPages(); save(); });
+        const ch = (k, label, long) => field(label, () => c[k], v => { c[k] = v; renderChapter(i); save(); }, { long, onFocus: show });
+        return el("div", { className: "page-card" },
+          el("header", {}, el("span", { textContent: `Page ${i + 1}` }), remove),
+          ch("lead", "Small line on top"), ch("word", "Big handwritten words"), ch("note", "Line underneath", true));
+      }));
+    }
+    buildPages();
+    const addPage = el("button", { className: "ed-btn", type: "button", textContent: "Add a page" });
+    addPage.addEventListener("click", () => {
+      cfg.chapters.push({ lead: "", word: "", note: "" });
+      buildChapters(); buildPages(); save();
+      const cards = pagesBox.querySelectorAll(".page-card");
+      $("input", cards[cards.length - 1]).focus();
+    });
+
+    // font picker
+    const select = el("select");
+    for (const [k, f] of Object.entries(FONTS)) select.append(el("option", { value: k, textContent: f.label }));
+    select.value = FONTS[cfg.font] ? cfg.font : "auto";
+    const custom = field("Google Font name (from fonts.google.com)", () => cfg.customFont, v => { cfg.customFont = v; applyFont(); });
+    custom.hidden = select.value !== "custom";
+    select.addEventListener("change", () => { cfg.font = select.value; custom.hidden = cfg.font !== "custom"; applyFont(); save(); });
+    const fontBox = [el("label", { className: "field" }, el("span", { textContent: "Font for your language" }), select), custom,
+      el("p", { className: "ed-note", textContent: "English letters keep the romantic handwriting. The font you pick is used for your language's letters, so you can mix both." })];
+
+    // unit names
+    const unitNames = { year: "Years", month: "Months", day: "Days", hour: "Hours", minute: "Minutes", second: "Seconds" };
+    const unitsBox = Object.keys(unitNames).map(u => el("div", { className: "ed-row" },
+      field(`${unitNames[u]}: when it's 1`, () => cfg.units[u][0], v => { cfg.units[u] = [v, cfg.units[u][1]]; }),
+      field("when it's more", () => cfg.units[u][1], v => { cfg.units[u] = [cfg.units[u][0], v]; })));
+
+    // song
+    const songInfo = el("p", { className: "ed-note" });
+    const fileInput = el("input", { type: "file", accept: "audio/*" });
+    const removeSong = el("button", { className: "ed-btn quiet", type: "button", textContent: "Remove song" });
+    function showSong() {
+      songInfo.textContent = cfg.music ? `Song added: ${cfg.musicName || "your song"}. It's built into the downloaded file and starts when she opens the envelope.` : "No song yet. Pick an audio file (mp3 or m4a) from your computer.";
+      removeSong.hidden = !cfg.music;
+    }
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        cfg.music = reader.result; cfg.musicName = file.name;
+        draftNotice = "If you reload this page, choose the song again before downloading.";
+        showSong(); save();
+      };
+      reader.readAsDataURL(file);
+    });
+    removeSong.addEventListener("click", () => { cfg.music = ""; cfg.musicName = ""; fileInput.value = ""; draftNotice = ""; showSong(); save(); });
+    showSong();
+
+    const S = id => () => $(id);
+    const sections = [
+      section("Names and date", S("#s-envelope"), [
+        key("herName", "Her name"),
+        key("yourName", "Your name (for the signature)"),
+        field("The day you got together", () => cfg.togetherSince, v => { cfg.togetherSince = v; refreshScenes(); }, { type: "datetime-local" })
+      ], true),
+      section("Font for your language", null, fontBox, true),
+      section("Envelope", S("#s-envelope"), [
+        key("envelopeTo", "Above the envelope"),
+        key("envelopeCard", "On the letter inside"),
+        key("envelopeHint", "Hint under the envelope")
+      ]),
+      section("Letter pages", null, [pagesBox, addPage]),
+      section("Time together", S("#s-together"), [
+        key("togetherLead", "Line above the numbers"),
+        key("togetherNote", "Line below the numbers", { long: true }),
+        el("p", { className: "ed-note", textContent: "Names under the numbers (also used in the countdown):" }),
+        ...unitsBox
+      ]),
+      section("Countdown to midnight", S("#s-countdown"), [
+        key("countdownLead", "Line above the countdown"),
+        key("countdownNote", "Line below the countdown", { long: true }),
+        key("celebrateButton", "Button"),
+        key("midnightLead", "After midnight: first line"),
+        key("midnightNote", "After midnight: second line", { long: true }),
+        key("midnightButton", "After midnight: button")
+      ]),
+      section("Finale with fireworks", S("#s-finale"), [
+        key("finaleTitle", "Big handwritten wish"),
+        key("finaleMessage", "Your message", { long: true }),
+        key("signature", "Signature"),
+        key("tapHint", "Hint at the bottom"),
+        key("readAgain", "Link to start again")
+      ]),
+      section("Song", null, [fileInput, songInfo, removeSong]),
+      section("Buttons and browser tab", null, [
+        key("continueButton", "Next page button"),
+        key("musicPause", "Pause music button"),
+        key("musicPlay", "Play music button"),
+        key("pageTitle", "Browser tab title")
+      ])
+    ];
+
+    const hideBtn = el("button", { className: "ed-btn", type: "button", textContent: "Preview" });
+    const showBtn = el("button", { className: "btn edit-toggle", type: "button", textContent: "Edit text", hidden: true });
+    const download = el("button", { className: "ed-btn primary", type: "button", textContent: "Download for her" });
+    const restart = el("button", { className: "ed-btn", type: "button", textContent: "Play from the start" });
+    const reset = el("button", { className: "ed-btn quiet", type: "button", textContent: "Reset all text" });
+
+    const panel = el("aside", { className: "editor", ariaLabel: "Edit your letter" },
+      el("div", { className: "ed-head" }, el("h2", { textContent: "Edit your letter" }), hideBtn),
+      el("div", { className: "ed-body" },
+        Object.assign(el("p", { className: "ed-tip" }), { innerHTML: "Type in any language. Write <code>{name}</code> where her name goes and <code>{from}</code> where yours goes. Clicking a box shows that page in the preview. Changes are kept in this browser as you type." }),
+        ...sections),
+      el("div", { className: "ed-foot" }, download, restart, reset, status));
+    document.body.append(panel, showBtn);
+    document.body.classList.add("editing");
+    requestAnimationFrame(resize);
+
+    const setOpen = open => {
+      panel.hidden = !open; showBtn.hidden = open;
+      document.body.classList.toggle("editing", open);
+      if (textParticles.length) retargetText();
+    };
+    hideBtn.addEventListener("click", () => setOpen(false));
+    showBtn.addEventListener("click", () => setOpen(true));
+    restart.addEventListener("click", () => { save(); setTimeout(() => location.reload(), 300); });
+    reset.addEventListener("click", () => {
+      if (!confirm("Put back the original text? Everything you typed will be removed.")) return;
+      try { localStorage.removeItem(STORE); } catch (e) {}
+      location.reload();
+    });
+    download.addEventListener("click", () => {
+      const json = JSON.stringify(cfg, null, 2).replace(/</g, "\\u003c");
+      const a = PRISTINE.indexOf(M1), b = PRISTINE.indexOf(M2);
+      const html = PRISTINE.slice(0, a + M1.length) + json + PRISTINE.slice(b);
+      const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+      const link = el("a", { href: url, download: "happy-new-year-2027.html" });
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      status.textContent = "Downloaded happy-new-year-2027.html. Send that file to her. She just opens it.";
+    });
+  }
+
+  /* ---------- start ---------- */
+  applyFont();
+  buildChapters();
+  renderStatic();
+  tick();
+  setInterval(tick, 1000);
+
+  let rt;
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
+  resize();
+  if (!reduce) requestAnimationFrame(frame);
+  if (editMode) buildEditor();
+
+  // preview helper: add ?scene=3 to jump straight to a page
+  if (params.has("scene")) {
+    opened = true; $("#envelope").classList.add("open");
+    if (params.has("still")) document.documentElement.classList.add("still");
+    go(Math.min(scenes.length - 1, +params.get("scene") || 0));
+    if (params.has("still") && fxOn) {
+      stopFinale(); fxOn = true;
+      const st = stage(), g = textGeometry();
+      launch(st.w * .2, st.h * .3); launch(st.w * .8, st.h * .25, "heart"); launch(g.cx, g.cy, "text");
+      for (let i = 0; i < 200; i++) drawFx(i / 60, 1 / 60);
+    }
+  }
+})();
+</script>
+</body>
+</html>
